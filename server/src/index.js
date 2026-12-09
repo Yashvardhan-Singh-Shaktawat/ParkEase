@@ -15,13 +15,24 @@ const PORT = process.env.PORT || 5000;
 app.use(helmet());
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin: process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',') : true,
     credentials: true,
   })
 );
 app.use(express.json({ limit: '1mb' }));
 app.use(cookieParser());
 app.use(morgan('dev'));
+
+// Ensure MongoDB is connected (essential for serverless cold starts)
+app.use(async (_req, _res, next) => {
+  try {
+    const mongoUri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/parkease';
+    await connectDB(mongoUri);
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
 
 app.get('/api/health', (_req, res) => {
   res.json({ ok: true, service: 'parkease-api', time: new Date().toISOString() });
@@ -36,16 +47,19 @@ app.use((err, _req, res, _next) => {
   res.status(err.status || 500).json({ error: err.message || 'Internal server error' });
 });
 
-const start = async () => {
-  const mongoUri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/parkease';
-  await connectDB(mongoUri);
-  app.listen(PORT, () => {
-    console.log(`ParkEase API running on http://localhost:${PORT}`);
+if (!process.env.VERCEL) {
+  const start = async () => {
+    const mongoUri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/parkease';
+    await connectDB(mongoUri);
+    app.listen(PORT, () => {
+      console.log(`ParkEase API running on http://localhost:${PORT}`);
+    });
+  };
+
+  start().catch((err) => {
+    console.error('Failed to start server:', err);
+    process.exit(1);
   });
-};
+}
 
-start().catch((err) => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
-
+export default app;
