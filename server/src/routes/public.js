@@ -142,11 +142,13 @@ router.get('/bookings', optionalAuth, async (req, res, next) => {
       ];
     } else if (req.query.clientId) {
       query.clientId = req.query.clientId;
+    } else {
+      return res.json([]);
     }
     const bookings = await Booking.find(query).sort({ createdAt: -1 }).limit(100).lean();
-    res.json(bookings);
+    return res.json(bookings);
   } catch (err) {
-    next(err);
+    return next(err);
   }
 });
 

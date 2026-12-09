@@ -3,6 +3,7 @@ import { format } from 'date-fns';
 import { apiFetch } from '../lib/api';
 import { getClientId, loadJSON, saveJSON } from '../lib/storage';
 import { syncEvent } from '../hooks/useSync';
+import { useAuth } from './AuthContext';
 
 const BookingContext = createContext(null);
 
@@ -20,6 +21,7 @@ function generateBookingId() {
 }
 
 export function BookingProvider({ children }) {
+  const { user } = useAuth();
   const [bookings, setBookings] = useState(() => loadJSON(BOOKINGS_KEY, []));
   const [draft, setDraft] = useState(() => loadJSON(DRAFT_KEY, null));
 
@@ -31,24 +33,27 @@ export function BookingProvider({ children }) {
     saveJSON(DRAFT_KEY, draft);
   }, [draft]);
 
-  useEffect(() => {
+  const refreshBookings = useCallback(async () => {
     const clientId = getClientId();
-    apiFetch(`/bookings?clientId=${encodeURIComponent(clientId)}`)
-      .then((remote) => {
-        if (Array.isArray(remote) && remote.length > 0) {
-          setBookings((local) => {
-            const byId = new Map(local.map((b) => [b.bookingId, b]));
-            remote.forEach((b) => byId.set(b.bookingId, b));
-            return Array.from(byId.values()).sort(
-              (a, b) => new Date(b.createdAt || b.start) - new Date(a.createdAt || a.start)
-            );
-          });
-        }
-      })
-      .catch(() => {
-        // Offline-first
-      });
+    try {
+      const remote = await apiFetch(`/bookings?clientId=${encodeURIComponent(clientId)}`);
+      if (Array.isArray(remote)) {
+        setBookings((local) => {
+          const byId = new Map(local.map((b) => [b.bookingId, b]));
+          remote.forEach((b) => byId.set(b.bookingId, b));
+          return Array.from(byId.values()).sort(
+            (a, b) => new Date(b.createdAt || b.start) - new Date(a.createdAt || a.start)
+          );
+        });
+      }
+    } catch {
+      // Offline-first
+    }
   }, []);
+
+  useEffect(() => {
+    refreshBookings();
+  }, [user?.id, refreshBookings]);
 
   const createBooking = useCallback(async (payload) => {
     const booking = {
@@ -95,6 +100,7 @@ export function BookingProvider({ children }) {
         setDraft,
         createBooking,
         cancelBooking,
+        refreshBookings,
         isSlotReserved,
       }}
     >

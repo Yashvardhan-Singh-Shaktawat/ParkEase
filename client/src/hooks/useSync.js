@@ -1,3 +1,5 @@
+import { getAuthToken } from '../lib/api';
+
 const QUEUE_KEY = 'parkease:syncQueue';
 const rawEnvUrl = import.meta.env.VITE_API_URL;
 const API_BASE =
@@ -7,9 +9,14 @@ const API_BASE =
 
 export async function syncEvent(path, body, method = 'POST') {
   try {
+    const token = getAuthToken();
     const res = await fetch(`${API_BASE}${path}`, {
       method,
-      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
       body: JSON.stringify(body),
     });
     if (!res.ok) throw new Error('Bad status');
@@ -34,4 +41,3 @@ export async function flushQueue() {
 if (typeof window !== 'undefined') {
   window.addEventListener('online', flushQueue);
 }
-
