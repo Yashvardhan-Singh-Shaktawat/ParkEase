@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import { apiFetch } from '../lib/api';
+import { apiFetch, API_BASE } from '../lib/api';
 import { getClientId, loadJSON, saveJSON } from '../lib/storage';
 import { syncEvent } from '../hooks/useSync';
 
@@ -48,7 +48,7 @@ export function ParkingProvider({ children }) {
         }
       })
       .catch((err) => {
-        if (active) setApiError(err.message || 'Could not reach parking API');
+        if (active) setApiError(`${err.message || 'Could not reach parking API'} (${API_BASE}/facilities)`);
       })
       .finally(() => {
         if (active) setLoadingFacilities(false);

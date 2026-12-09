@@ -1,6 +1,9 @@
 const QUEUE_KEY = 'parkease:syncQueue';
+const rawEnvUrl = import.meta.env.VITE_API_URL;
 const API_BASE =
-  import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '/api' : 'http://localhost:5000/api');
+  import.meta.env.PROD && (!rawEnvUrl || rawEnvUrl.includes('localhost'))
+    ? '/api'
+    : rawEnvUrl || 'http://localhost:5000/api';
 
 export async function syncEvent(path, body, method = 'POST') {
   try {

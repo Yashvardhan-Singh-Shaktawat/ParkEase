@@ -1,5 +1,8 @@
-const API_BASE =
-  import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '/api' : 'http://localhost:5000/api');
+const rawEnvUrl = import.meta.env.VITE_API_URL;
+export const API_BASE =
+  import.meta.env.PROD && (!rawEnvUrl || rawEnvUrl.includes('localhost'))
+    ? '/api'
+    : rawEnvUrl || 'http://localhost:5000/api';
 const AUTH_TOKEN_KEY = 'parkease:authToken';
 const ADMIN_TOKEN_KEY = 'parkease:adminToken';
 
