@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Parking location logo icon</title>
+  <desc id="desc">A parking pin containing a letter P, a front-facing car, and road markings, in an olive and dark moss green palette.</desc>
+  <defs>
+    <linearGradient id="pin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7E8407"/>
+      <stop offset="1" stop-color="#254E06"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#EAC800"/>
+      <stop offset="1" stop-color="#EAD465"/>
+    </linearGradient>
+  </defs>
+  <!-- Main location-pin silhouette -->
+  <path d="M256 28c-111.6 0-202 89.8-202 200.6 0 137.1 202 255.4 202 255.4s202-118.3 202-255.4C458 117.8 367.6 28 256 28Z" fill="url(#pin)"/>
+  <!-- Inner ring -->
+  <path d="M256 65c-90.7 0-164.2 73-164.2 163 0 93.4 104.2 181.5 164.2 222.4 60-40.9 164.2-129 164.2-222.4 0-90-73.5-163-164.2-163Z" fill="none" stroke="#7E8407" stroke-width="13"/>
+  <!-- Parking P -->
+  <path d="M164 126h116c56 0 91 29.8 91 78.2 0 49.2-35 79.8-91 79.8h-49v48h-67V126Zm67 54v51h45c18 0 28-9 28-25.5 0-16.8-10-25.5-28-25.5h-45Z" fill="#F5EAB9"/>
+  <!-- Car roof and mirrors -->
+  <path d="M147 335c8-34 28-55 57-62 32-8 72-8 104 0 29 7 49 28 57 62l15 13c8 7 12 17 12 28v35c0 12-9 21-21 21H141c-12 0-21-9-21-21v-35c0-11 4-21 12-28l15-13Z" fill="#254E06" stroke="#EAD465" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M188 326c7-21 18-34 34-39 21-7 47-10 78-10s57 3 78 10c16 5 27 18 34 39l8 24H180l8-24Z" fill="#7E8407" stroke="#EAD465" stroke-width="7" stroke-linejoin="round"/>
+  <!-- Windshield reflection -->
+  <path d="M204 337h104" stroke="#EAD465" stroke-width="6" stroke-linecap="round" opacity=".8"/>
+  <!-- Headlights -->
+  <path d="m151 369 53 7-18 17-40-5c-8-1-10-12-2-19l7 0Zm210 0-53 7 18 17 40-5c8-1 10-12 2-19l-7 0Z" fill="#EAC800"/>
+  <!-- Front bumper -->
+  <path d="M183 414h146" stroke="#EAD465" stroke-width="8" stroke-linecap="round"/>
+  <!-- Road lanes -->
+  <path d="m226 444-19 25h-33l30-25h22Zm60 0 19 25h33l-30-25h-22Z" fill="#EAC800"/>
+</svg>

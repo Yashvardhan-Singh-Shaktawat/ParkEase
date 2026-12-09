@@ -1,0 +1,112 @@
+:root {
+  --jonquil: #EAC800;
+  --arylide: #EAD465;
+  --vanilla: #F5EAB9;
+  --olive: #7E8407;
+  --moss: #254E06;
+  --paper: #FBF6DF;
+  --ink: #1A3804;
+  --clay: #A8512B;
+
+  --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', sans-serif;
+  --font-body: 'Instrument Sans Variable', 'Instrument Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+
+  --radius-block: 0px;
+  --radius-sm: 4px;
+  --radius-pill: 999px;
+  --border: 2px solid var(--moss);
+  --shadow-hard: 6px 6px 0px var(--moss);
+  --shadow-hard-sm: 4px 4px 0px var(--moss);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--moss);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+}
+
+.hatch {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(245, 234, 185, 0.35) 0px 2px,
+    transparent 2px 8px
+  );
+}
+
+.hatch-moss {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(37, 78, 6, 0.22) 0px 2px,
+    transparent 2px 8px
+  );
+}
+
+/* Subtle 4% SVG paper grain for Vanilla sections */
+.paper-grain {
+  position: relative;
+}
+
+.paper-grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Ticket stub notched edge effect */
+.ticket-notch {
+  position: relative;
+}
+
+.ticket-notch::before,
+.ticket-notch::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  background: var(--paper);
+  border: 2px solid var(--moss);
+  border-radius: 999px;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.ticket-notch::before {
+  left: -12px;
+}
+
+.ticket-notch::after {
+  right: -12px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--moss);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
