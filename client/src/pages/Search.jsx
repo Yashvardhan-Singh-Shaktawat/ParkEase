@@ -19,7 +19,7 @@ function isCurrentlyOpen(openHours) {
 }
 
 export default function Search() {
-  const { facilities, filters, updateFilters, resetFilters, logSearchEvent } = useParking();
+  const { facilities, loadingFacilities, apiError, filters, updateFilters, resetFilters, logSearchEvent } = useParking();
   const [mobileOpen, setMobileOpen] = useState(false);
   const currentHour = new Date().getHours();
 
@@ -145,7 +145,16 @@ export default function Search() {
               {filters.zone !== 'All' ? ` · ${filters.zone}` : ''}
             </p>
 
-            {results.length === 0 ? (
+            {loadingFacilities ? (
+              <p className="font-mono text-sm text-moss">Loading parking facilities...</p>
+            ) : apiError ? (
+              <EmptyState
+                title="Unable to load parking facilities"
+                description={`API error: ${apiError}. Ensure MONGO_URI is set in Vercel Environment Variables and MongoDB Atlas Network Access allows 0.0.0.0/0.`}
+                actionLabel="Retry"
+                onAction={() => window.location.reload()}
+              />
+            ) : results.length === 0 ? (
               <EmptyState
                 actionLabel="Reset all filters"
                 onAction={resetFilters}

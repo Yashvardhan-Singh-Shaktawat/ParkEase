@@ -22,6 +22,7 @@ const DEFAULT_FILTERS = {
 export function ParkingProvider({ children }) {
   const [facilities, setFacilities] = useState([]);
   const [loadingFacilities, setLoadingFacilities] = useState(true);
+  const [apiError, setApiError] = useState('');
   const [filters, setFilters] = useState(() => ({
     ...DEFAULT_FILTERS,
     ...loadJSON(FILTERS_KEY, {}),
@@ -43,10 +44,11 @@ export function ParkingProvider({ children }) {
       .then((remote) => {
         if (active && Array.isArray(remote)) {
           setFacilities(remote);
+          setApiError('');
         }
       })
-      .catch(() => {
-        // API unavailable
+      .catch((err) => {
+        if (active) setApiError(err.message || 'Could not reach parking API');
       })
       .finally(() => {
         if (active) setLoadingFacilities(false);
@@ -112,6 +114,7 @@ export function ParkingProvider({ children }) {
       value={{
         facilities,
         loadingFacilities,
+        apiError,
         filters,
         updateFilters,
         resetFilters,
